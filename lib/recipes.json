@@ -5,7 +5,7 @@
     "meal": "Dinner",
     "time": "30 min",
     "tag": "High protein",
-    "img": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=900&q=85",
+    "img": "/meals/salmon.webp",
     "kcal": 524,
     "protein": 40,
     "carbs": 39,
@@ -24,7 +24,8 @@
       "Heat the oven to 200°C. Toss asparagus with half the oil on a tray.",
       "Add salmon, brush with remaining oil and lemon zest and roast until the salmon reaches 63°C.",
       "Serve with warm rice, lemon juice and dill."
-    ]
+    ],
+    "thumbnail": "/meals/salmon-small.webp"
   },
   {
     "id": "quinoa",
@@ -32,7 +33,7 @@
     "meal": "Lunch",
     "time": "20 min",
     "tag": "Plant-based",
-    "img": "https://cdn.dummyjson.com/recipe-images/6.webp",
+    "img": "/meals/quinoa.webp",
     "kcal": 470,
     "protein": 16,
     "carbs": 59,
@@ -52,7 +53,8 @@
       "Drain the chickpeas. Dice the vegetables and avocado.",
       "Whisk the lime juice and oil, then toss with quinoa and chickpeas.",
       "Add the vegetables and top with avocado."
-    ]
+    ],
+    "thumbnail": "/meals/quinoa-small.webp"
   },
   {
     "id": "pasta",
@@ -60,7 +62,7 @@
     "meal": "Dinner",
     "time": "35 min",
     "tag": "High protein",
-    "img": "https://cdn.dummyjson.com/recipe-images/4.webp",
+    "img": "/meals/pasta.webp",
     "kcal": 620,
     "protein": 37,
     "carbs": 66,
@@ -80,7 +82,8 @@
       "Cook the pasta until al dente and reserve some pasta water.",
       "Heat oil in a pan and brown chicken until it reaches 74°C. Add minced garlic.",
       "Stir in milk, cream and Parmesan. Toss with pasta and a splash of pasta water."
-    ]
+    ],
+    "thumbnail": "/meals/pasta-small.webp"
   },
   {
     "id": "oats",
@@ -88,7 +91,7 @@
     "meal": "Breakfast",
     "time": "10 min + chill",
     "tag": "High fiber",
-    "img": "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=900&q=85",
+    "img": "/meals/berry-overnight-oats.webp",
     "kcal": 380,
     "protein": 17,
     "carbs": 54,
@@ -107,7 +110,8 @@
       "Combine oats, milk, yogurt and chia in a jar.",
       "Cover and refrigerate for at least four hours.",
       "Top with berries and maple syrup."
-    ]
+    ],
+    "thumbnail": "/meals/berry-overnight-oats-small.webp"
   },
   {
     "id": "chicken",
@@ -115,7 +119,7 @@
     "meal": "Lunch",
     "time": "30 min",
     "tag": "High protein",
-    "img": "https://cdn.dummyjson.com/recipe-images/5.webp",
+    "img": "/meals/chicken.webp",
     "kcal": 510,
     "protein": 38,
     "carbs": 52,
@@ -135,7 +139,8 @@
       "Brush chicken with oil and grill until it reaches 74°C.",
       "Dice mango and onion and toss with lime juice and cilantro.",
       "Slice chicken and serve over rice with salsa."
-    ]
+    ],
+    "thumbnail": "/meals/chicken-small.webp"
   },
   {
     "id": "stirfry",
@@ -143,7 +148,7 @@
     "meal": "Dinner",
     "time": "20 min",
     "tag": "Plant-based",
-    "img": "https://cdn.dummyjson.com/recipe-images/2.webp",
+    "img": "/meals/stirfry.webp",
     "kcal": 390,
     "protein": 12,
     "carbs": 55,
@@ -162,7 +167,8 @@
       "Heat oil in a wok and sauté ginger for 30 seconds.",
       "Add vegetables and edamame and stir-fry until cooked.",
       "Toss with soy sauce and serve over rice."
-    ]
+    ],
+    "thumbnail": "/meals/stirfry-small.webp"
   },
   {
     "id": "toast",
@@ -170,7 +176,7 @@
     "meal": "Snack",
     "time": "15 min",
     "tag": "Plant-based",
-    "img": "https://cdn.dummyjson.com/recipe-images/7.webp",
+    "img": "/meals/toast.webp",
     "kcal": 255,
     "protein": 8,
     "carbs": 37,
@@ -188,7 +194,8 @@
       "Toast bread until crisp and rub with garlic.",
       "Dice tomatoes and toss with oil and torn basil.",
       "Spoon over toast and serve immediately."
-    ]
+    ],
+    "thumbnail": "/meals/toast-small.webp"
   },
   {
     "id": "caprese",
@@ -196,7 +203,7 @@
     "meal": "Lunch",
     "time": "10 min",
     "tag": "Vegetarian",
-    "img": "https://cdn.dummyjson.com/recipe-images/9.webp",
+    "img": "/meals/caprese.webp",
     "kcal": 330,
     "protein": 19,
     "carbs": 12,
@@ -214,7 +221,8 @@
       "Slice the tomatoes and mozzarella.",
       "Layer them on a plate with basil.",
       "Dress with olive oil and balsamic."
-    ]
+    ],
+    "thumbnail": "/meals/caprese-small.webp"
   },
   {
     "id": "shrimp",
@@ -222,7 +230,7 @@
     "meal": "Dinner",
     "time": "25 min",
     "tag": "High protein",
-    "img": "https://cdn.dummyjson.com/recipe-images/10.webp",
+    "img": "/meals/shrimp.webp",
     "kcal": 530,
     "protein": 33,
     "carbs": 64,
@@ -242,7 +250,8 @@
       "Cook linguine and reserve a little pasta water.",
       "Heat butter and oil, sauté garlic, then cook shrimp until opaque.",
       "Toss with pasta, lemon, parsley and reserved water."
-    ]
+    ],
+    "thumbnail": "/meals/shrimp-small.webp"
   },
   {
     "id": "pizza",
@@ -250,7 +259,7 @@
     "meal": "Dinner",
     "time": "30 min",
     "tag": "Vegetarian",
-    "img": "https://cdn.dummyjson.com/recipe-images/1.webp",
+    "img": "/meals/pizza.webp",
     "kcal": 560,
     "protein": 23,
     "carbs": 70,
@@ -268,6 +277,7 @@
       "Heat oven to 230°C with a baking sheet inside.",
       "Top the base with sauce, torn mozzarella and oil.",
       "Bake on the hot sheet for 10–14 minutes until crisp. Top with basil."
-    ]
+    ],
+    "thumbnail": "/meals/pizza-small.webp"
   }
 ]

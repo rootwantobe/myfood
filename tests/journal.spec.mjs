@@ -7,7 +7,7 @@ test("logging and removing a portion updates daily totals and survives refresh",
   await page.getByRole("button", { name:"Log meal", exact:true }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name:/Avocado quinoa bowl/ }).click();
-  await dialog.getByLabel("Servings").fill("0.5");
+  await dialog.getByLabel("Servings", {exact: true}).fill("0.5");
   await dialog.getByRole("button", { name:"Add to food diary" }).click();
   await expect(calorieCard.locator(".reading")).toHaveText("1,649 kcal");
   await page.reload();
@@ -65,4 +65,31 @@ test("every recipe has a photo and the dashboard fits a desktop screen", async (
     await expect.poll(()=>photo.evaluate(el=>el.naturalWidth)).toBeGreaterThan(0);
   }
   await page.screenshot({path:testInfo.outputPath("daily-overview.png"), fullPage:true});
+});
+
+test.describe("small phone navigation and portions", () => {
+  test.use({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true });
+
+  test("log a fractional serving from the bottom bar on any screen", async ({ page }) => {
+    await page.goto("/");
+    const nav = page.getByRole("navigation", { name: "Main navigation" });
+    for (const name of ["Recipes", "Nutrition", "Meal planner"]) {
+      await nav.getByRole("link", { name, exact: true }).tap();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    }
+    await page.getByRole("button", { name: "Add meal", exact: true }).last().scrollIntoViewIfNeeded();
+    await expect(nav.getByRole("button", { name: "Log meal" })).toBeInViewport();
+    await nav.getByRole("button", { name: "Log meal" }).tap();
+    const sheet = page.getByRole("dialog");
+    await sheet.getByRole("button", { name: /Avocado quinoa bowl/ }).tap();
+    const decrease = sheet.getByRole("button", { name: "Decrease servings" });
+    await decrease.tap();
+    await decrease.tap();
+    await expect(sheet.getByLabel("Servings", {exact: true})).toHaveValue("0.5");
+    await expect(sheet.getByText("235 kcal", { exact: true })).toBeVisible();
+    await sheet.getByRole("button", { name: "Add to food diary" }).tap();
+    await nav.getByRole("link", { name: "Overview" }).tap();
+    await expect(page.locator(".metric-kcal .reading")).toHaveText("1,649 kcal");
+    await expect(page.getByRole("heading", { name: "Food diary" })).toBeInViewport();
+  });
 });

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { LayoutDashboard, BookOpen, CalendarDays, ChartNoAxesCombined, Utensils, Plus, Bookmark, Search, ChevronDown, SlidersHorizontal, Check, Trash2, ChevronLeft, ChevronRight } from "lucide-react";
 import recipes from "../lib/recipes.json";
 import { nutrients, initialGoals, localDay, parseDay, dayOffset, weekEnding, totals, demoDiary, mealTypes } from "../lib/nutrition.mjs";
@@ -52,11 +52,26 @@ export default function Home(){
   const title={overview:"Daily overview",recipes:"Recipe library",planner:"Meal planner",nutrition:"Nutrition overview"}[view];
   const subtitle={overview:"Your meals and nutrition at a glance.",recipes:"Find something good to cook, and see what goes into every serving.",planner:"Plan the week ahead and log meals as you cook them.",nutrition:"See how your logged meals add up against your targets."}[view];
   return <><header><div className="shell head-inner"><a className="brand" href="#overview" onClick={()=>navigate("overview")}><span className="brand-mark"><Utensils size={23}/></span>My Food</a>
-    <nav aria-label="Main navigation">{sections.map(([id,name,Icon])=><a href={"#"+id} key={id} className={view===id?"active":""} aria-current={view===id?"page":undefined} onClick={()=>{setOnlySaved(false);navigate(id);}}><Icon size={17}/>{name}</a>)}</nav>
+    <nav aria-label="Main navigation">
+      {sections.map(([id, name, Icon]) => (
+        <Fragment key={id}>
+          {id === "planner" && (
+            <button type="button" className="nav-log" onClick={log}>
+              <span><Plus size={22} aria-hidden="true" /></span>Log meal
+            </button>
+          )}
+          <a href={"#" + id} className={view === id ? "active" : ""}
+             aria-current={view === id ? "page" : undefined}
+             onClick={() => { setOnlySaved(false); navigate(id); }}>
+            <Icon size={17} aria-hidden="true" />{name}
+          </a>
+        </Fragment>
+      ))}
+    </nav>
     <button className="header-save" aria-label="Open saved recipes" onClick={()=>{setOnlySaved(true);setFilter("All");setSearch("");navigate("recipes");}}><Bookmark size={20}/></button></div></header>
-    <main className="shell"><section className="page-head"><div><h1>{title}</h1><p>{subtitle}</p></div>
+    <main className="shell"><section className={"page-head head-" + view}><div><h1>{title}</h1><p>{subtitle}</p></div>
     <div className="actions">{view!=="recipes"&&dateControl}
-    {view==="nutrition"?<button className="primary" onClick={()=>setModal({mode:"goals"})}><SlidersHorizontal/>Edit targets</button>:view==="planner"?<button className="primary" onClick={()=>setModal({mode:"plan"})}><Plus/>Plan meal</button>:<button className="primary" onClick={log}><Plus/>Log meal</button>}</div></section>
+    {view==="nutrition"?<button className="primary" onClick={()=>setModal({mode:"goals"})}><SlidersHorizontal/>Edit targets</button>:view==="planner"?<button className="primary" onClick={()=>setModal({mode:"plan"})}><Plus/>Plan meal</button>:<button className="primary page-log" onClick={log}><Plus/>Log meal</button>}</div></section>
     {view==="overview"&&<><Metrics values={daily} goals={journal.goals}/>
       <div className="overview-grid"><Trend logs={journal.logs} day={day} goals={journal.goals}/><Diary entries={entries} onOpen={open} onRemove={id=>remove("logs",id)} onLog={log}/></div>
       <section><div className="section-heading"><div><h2>Recipe inspiration</h2><p>Fresh ideas for your next meal.</p></div><button className="smallbtn" onClick={()=>{setOnlySaved(false);setFilter("All");setSearch("");navigate("recipes");}}><BookOpen size={16}/>View all recipes</button></div>{cards(recipes.slice(0,3))}</section></>}
@@ -66,7 +81,7 @@ export default function Home(){
     {filtered.length?cards(filtered):<div className="card empty"><BookOpen/><h2>No matching recipes</h2><p>Try another search or clear your filters.</p><button className="smallbtn" onClick={()=>{setSearch("");setFilter("All");setOnlySaved(false);}}>Show all recipes</button></div>}</>}
     {view==="planner"&&<section className="card plan"><div className="panel-top"><div><h2>Your meal plan</h2><p>{displayDate(day,{month:"short",day:"numeric"})} – {displayDate(plannerDays[6],{month:"short",day:"numeric",year:"numeric"})}</p></div><div className="actions"><button aria-label="Previous week" className="round" onClick={()=>setDay(dayOffset(day,-7))}><ChevronLeft/></button><button aria-label="Next week" className="round" onClick={()=>setDay(dayOffset(day,7))}><ChevronRight/></button></div></div>
     {plannerDays.map(d=>{const plans=journal.plans.filter(e=>e.date===d);return <div className="plan-day" key={d}><div className="plan-head"><div><strong>{displayDate(d,{weekday:"long"})}</strong><small>{displayDate(d,{month:"short",day:"numeric"})}</small></div><button className="smallbtn" onClick={()=>setModal({mode:"plan",day:d})}><Plus size={15}/>Add meal</button></div>
-    {!plans.length&&<p className="muted">No meals planned</p>}{plans.map(e=>{const r=recipes.find(r=>r.id===e.recipe);return <div key={e.id} className="planned-row"><button className="row-open" onClick={()=>open(r)}><img src={r.img} alt=""/><span><small>{e.meal} · {fmt(e.servings)} serving{e.servings===1?"":"s"}</small><strong>{r.name}</strong></span></button><button className="smallbtn" onClick={()=>moveToDiary(e.id)}><Check size={15}/>Mark cooked</button><button className="remove" aria-label={"Remove planned "+r.name} onClick={()=>remove("plans",e.id)}><Trash2 size={16}/></button></div>;})}</div>;})}</section>}
+    {!plans.length&&<p className="muted">No meals planned</p>}{plans.map(e=>{const r=recipes.find(r=>r.id===e.recipe);return <div key={e.id} className="planned-row"><button className="row-open" onClick={()=>open(r)}><img src={r.thumbnail} alt=""/><span><small>{e.meal} · {fmt(e.servings)} serving{e.servings===1?"":"s"}</small><strong>{r.name}</strong></span></button><button className="smallbtn" onClick={()=>moveToDiary(e.id)}><Check size={15}/>Mark cooked</button><button className="remove" aria-label={"Remove planned "+r.name} onClick={()=>remove("plans",e.id)}><Trash2 size={16}/></button></div>;})}</div>;})}</section>}
     {view==="nutrition"&&<div className="nutrition-grid"><article className="card targets"><div className="panel-top"><div><h2>Target progress</h2><p>{isWeek?"7 days ending ":"Daily totals for "}{displayDate(day,{month:"short",day:"numeric"})}</p></div><div className="segment">{["Day","Week"].map(v=><button key={v} aria-pressed={period===v} className={period===v?"selected":""} onClick={()=>setPeriod(v)}>{v}</button>)}</div></div>
     {nutrients.map(n=>{const value=nutritionValues[n.key],target=journal.goals[n.key]*(isWeek?7:1),delta=target-value,Icon=icons[n.key];return <div className="target" key={n.key} style={{"--tone":n.color,"--tint":n.tint}}><div className="target-top"><span className="tile"><Icon size={17}/></span><strong>{n.name}</strong><span>{fmt(value)} / {fmt(target)} {n.unit}</span></div><div className="track"><i style={{width:Math.min(value/target*100,100)+"%"}}/></div><small>{delta>0?fmt(delta)+" "+n.unit+" remaining":delta<0?fmt(-delta)+" "+n.unit+" above target":"Target reached"}</small></div>;})}
     <p className="estimate">Recipe nutrition is estimated per serving. Targets are editable sample values.</p></article><Trend logs={journal.logs} day={day} goals={journal.goals}/></div>}

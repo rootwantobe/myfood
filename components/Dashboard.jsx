@@ -8,7 +8,7 @@ export const fmt = value => new Intl.NumberFormat("en-US", {maximumFractionDigit
 export function Metrics({values, goals}) {
   return <div className="metrics">{nutrients.slice(0,4).map(n=>{
     const Icon=icons[n.key], pct=Math.round(values[n.key]/goals[n.key]*100);
-    return <article className="card metric" key={n.key} style={{"--tone":n.color,"--tint":n.tint}}>
+    return <article className={"card metric metric-" + n.key} key={n.key} style={{"--progress":Math.min(100,pct)+"%","--tone":n.color,"--tint":n.tint}}>
       <div className="metric-top"><span className="tile"><Icon size={19}/></span><h2>{n.name}</h2></div>
       <p className="reading">{fmt(values[n.key])}<span> {n.unit}</span></p>
       <div className="track"><i style={{width:Math.min(100,pct)+"%"}}/></div>
@@ -39,7 +39,7 @@ export function Trend({logs, day, goals}) {
     <path d={path+" L 600 135 L 0 135 Z"} fill="url(#fill)"/>
     <line x1="0" x2="600" y1={135-goals[key]/max*125} y2={135-goals[key]/max*125} stroke="#a1a29b" strokeDasharray="5 5" vectorEffect="non-scaling-stroke"/>
     <path d={path} stroke={n.color} strokeWidth="2.8" vectorEffect="non-scaling-stroke" fill="none"/>
-    {coords.map(([x,y],i)=><circle key={days[i]} cx={x} cy={y} r="3.4" fill="white" stroke={n.color} strokeWidth="2"><title>{days[i]} · {fmt(points[i])} {n.unit}</title></circle>)}
+    {coords.map(([x,y],i)=><circle key={days[i]} cx={x} cy={y} r="3.4" fill="white" stroke={n.color} strokeWidth="2"><title>{[days[i], "·", fmt(points[i]), n.unit].join(" ")}</title></circle>)}
     </svg><div className="chart-x">{days.map(d=><span key={d}>{parseDay(d).toLocaleDateString("en-US",{weekday:"short"})}</span>)}</div></div></div>
   </article>;
 }
@@ -56,6 +56,6 @@ export function Diary({entries,onOpen,onRemove,onLog}) {
     <div className="diary-list">{entries.length===0?<div className="empty"><Utensils/><p>Your diary is empty for this day.</p><button className="smallbtn" onClick={onLog}>Log a meal</button></div>:entries.map(e=>{
       const r=recipes.find(r=>r.id===e.recipe);
       if(!r)return null;
-      return <div className="diary-row" key={e.id}><button className="row-open" onClick={()=>onOpen(r)}><img src={r.img} alt=""/><span><small>{e.meal}</small><strong>{r.name}</strong><small>{fmt(e.servings)} {e.servings===1?"serving":"servings"}</small></span></button><span className="diary-kcal">{fmt(r.kcal*e.servings)} <small>kcal</small></span><button className="remove" aria-label={"Remove "+r.name+" from diary"} onClick={()=>onRemove(e.id)}><Trash2 size={14}/></button></div>;
+      return <div className="diary-row" key={e.id}><button className="row-open" onClick={()=>onOpen(r)}><img src={r.thumbnail} alt=""/><span><small>{e.meal}</small><strong>{r.name}</strong><small>{fmt(e.servings)} {e.servings===1?"serving":"servings"}</small></span></button><span className="diary-kcal">{fmt(r.kcal*e.servings)} <small>kcal</small></span><button className="remove" aria-label={"Remove "+r.name+" from diary"} onClick={()=>onRemove(e.id)}><Trash2 size={14}/></button></div>;
     })}</div></article>;
 }
