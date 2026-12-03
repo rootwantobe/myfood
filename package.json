@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node --test tests/nutrition.test.mjs"
+    "test": "node --test tests/nutrition.test.mjs",
+    "test:ui": "playwright test"
   },
   "dependencies": {
     "next": "^16.2.0",
@@ -17,5 +18,8 @@
   },
   "engines": {
     "node": ">=20.9.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
   }
 }
