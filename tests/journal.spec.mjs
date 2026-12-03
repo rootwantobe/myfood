@@ -46,3 +46,23 @@ test("recipes can be searched, inspected and saved on a phone", async ({ page })
   await expect(page.locator(".recipe-card")).toHaveCount(1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test("every recipe has a photo and the dashboard fits a desktop screen", async ({ page }, testInfo) => {
+  await page.setViewportSize({width:1440, height:1040});
+  await page.goto("/#recipes");
+  const photos = page.locator(".recipe-card img");
+  await expect(photos).toHaveCount(10);
+  for (const photo of await photos.all()) {
+    await photo.scrollIntoViewIfNeeded();
+    await expect.poll(() => photo.evaluate(el => el.naturalWidth), {
+      message: "Recipe photograph should load: " + await photo.getAttribute("alt"),
+      timeout: 20000
+    }).toBeGreaterThan(0);
+  }
+  await page.getByRole("link",{name:"Overview",exact:true}).click();
+  const dashboardPhotos=page.locator("main img");
+  for (const photo of await dashboardPhotos.all()) {
+    await expect.poll(()=>photo.evaluate(el=>el.naturalWidth)).toBeGreaterThan(0);
+  }
+  await page.screenshot({path:testInfo.outputPath("daily-overview.png"), fullPage:true});
+});

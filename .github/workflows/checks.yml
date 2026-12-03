@@ -16,3 +16,7 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:ui
+      - uses: actions/upload-artifact@v4
+        with:
+          name: my-food-dashboard
+          path: test-results/**/daily-overview.png
