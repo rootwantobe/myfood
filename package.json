@@ -1,0 +1,21 @@
+{
+  "name": "my-food",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test tests/nutrition.test.mjs"
+  },
+  "dependencies": {
+    "next": "^16.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "lucide-react": "^0.468.0",
+    "geist": "^1.4.2"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
