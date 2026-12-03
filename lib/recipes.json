@@ -1,0 +1,273 @@
+[
+  {
+    "id": "salmon",
+    "name": "Lemon herb salmon",
+    "meal": "Dinner",
+    "time": "30 min",
+    "tag": "High protein",
+    "img": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=900&q=85",
+    "kcal": 524,
+    "protein": 40,
+    "carbs": 39,
+    "fat": 23,
+    "fiber": 6,
+    "description": "Roasted salmon with lemony brown rice and tender greens.",
+    "ingredients": [
+      "150 g salmon fillet",
+      "¾ cup cooked brown rice",
+      "1 cup asparagus",
+      "1 tsp olive oil",
+      "½ lemon",
+      "1 tbsp chopped dill"
+    ],
+    "steps": [
+      "Heat the oven to 200°C. Toss asparagus with half the oil on a tray.",
+      "Add salmon, brush with remaining oil and lemon zest and roast until the salmon reaches 63°C.",
+      "Serve with warm rice, lemon juice and dill."
+    ]
+  },
+  {
+    "id": "quinoa",
+    "name": "Avocado quinoa bowl",
+    "meal": "Lunch",
+    "time": "20 min",
+    "tag": "Plant-based",
+    "img": "https://cdn.dummyjson.com/recipe-images/6.webp",
+    "kcal": 470,
+    "protein": 16,
+    "carbs": 59,
+    "fat": 19,
+    "fiber": 11,
+    "description": "Fluffy quinoa, avocado and crisp vegetables with lime dressing.",
+    "ingredients": [
+      "¾ cup cooked quinoa",
+      "½ avocado",
+      "⅓ cup cooked chickpeas",
+      "½ cup cherry tomatoes",
+      "½ cucumber",
+      "1 tsp olive oil",
+      "1 tbsp lime juice"
+    ],
+    "steps": [
+      "Drain the chickpeas. Dice the vegetables and avocado.",
+      "Whisk the lime juice and oil, then toss with quinoa and chickpeas.",
+      "Add the vegetables and top with avocado."
+    ]
+  },
+  {
+    "id": "pasta",
+    "name": "Chicken Alfredo pasta",
+    "meal": "Dinner",
+    "time": "35 min",
+    "tag": "High protein",
+    "img": "https://cdn.dummyjson.com/recipe-images/4.webp",
+    "kcal": 620,
+    "protein": 37,
+    "carbs": 66,
+    "fat": 21,
+    "fiber": 4,
+    "description": "Pan-seared chicken and fettuccine in a light Parmesan sauce.",
+    "ingredients": [
+      "75 g dry fettuccine",
+      "100 g chicken breast, sliced",
+      "1 tsp olive oil",
+      "1 garlic clove",
+      "60 ml milk",
+      "1 tbsp cream",
+      "15 g Parmesan"
+    ],
+    "steps": [
+      "Cook the pasta until al dente and reserve some pasta water.",
+      "Heat oil in a pan and brown chicken until it reaches 74°C. Add minced garlic.",
+      "Stir in milk, cream and Parmesan. Toss with pasta and a splash of pasta water."
+    ]
+  },
+  {
+    "id": "oats",
+    "name": "Berry overnight oats",
+    "meal": "Breakfast",
+    "time": "10 min + chill",
+    "tag": "High fiber",
+    "img": "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=900&q=85",
+    "kcal": 380,
+    "protein": 17,
+    "carbs": 54,
+    "fat": 11,
+    "fiber": 8,
+    "description": "Creamy rolled oats with yogurt, berries and chia seeds.",
+    "ingredients": [
+      "½ cup rolled oats",
+      "½ cup milk",
+      "⅓ cup Greek yogurt",
+      "½ cup mixed berries",
+      "1 tsp chia seeds",
+      "1 tsp maple syrup"
+    ],
+    "steps": [
+      "Combine oats, milk, yogurt and chia in a jar.",
+      "Cover and refrigerate for at least four hours.",
+      "Top with berries and maple syrup."
+    ]
+  },
+  {
+    "id": "chicken",
+    "name": "Mango salsa chicken",
+    "meal": "Lunch",
+    "time": "30 min",
+    "tag": "High protein",
+    "img": "https://cdn.dummyjson.com/recipe-images/5.webp",
+    "kcal": 510,
+    "protein": 38,
+    "carbs": 52,
+    "fat": 16,
+    "fiber": 5,
+    "description": "Grilled chicken, fresh mango salsa and fluffy rice.",
+    "ingredients": [
+      "140 g chicken breast",
+      "¾ cup cooked rice",
+      "½ mango",
+      "¼ red onion",
+      "1 lime",
+      "1 tsp oil",
+      "1 tbsp cilantro"
+    ],
+    "steps": [
+      "Brush chicken with oil and grill until it reaches 74°C.",
+      "Dice mango and onion and toss with lime juice and cilantro.",
+      "Slice chicken and serve over rice with salsa."
+    ]
+  },
+  {
+    "id": "stirfry",
+    "name": "Garden vegetable stir-fry",
+    "meal": "Dinner",
+    "time": "20 min",
+    "tag": "Plant-based",
+    "img": "https://cdn.dummyjson.com/recipe-images/2.webp",
+    "kcal": 390,
+    "protein": 12,
+    "carbs": 55,
+    "fat": 14,
+    "fiber": 7,
+    "description": "Crisp vegetables in a ginger-soy glaze over rice.",
+    "ingredients": [
+      "1½ cups mixed vegetables",
+      "½ cup shelled edamame",
+      "½ cup cooked rice",
+      "1 tsp sesame oil",
+      "1 tsp grated ginger",
+      "2 tsp soy sauce"
+    ],
+    "steps": [
+      "Heat oil in a wok and sauté ginger for 30 seconds.",
+      "Add vegetables and edamame and stir-fry until cooked.",
+      "Toss with soy sauce and serve over rice."
+    ]
+  },
+  {
+    "id": "toast",
+    "name": "Tomato basil bruschetta",
+    "meal": "Snack",
+    "time": "15 min",
+    "tag": "Plant-based",
+    "img": "https://cdn.dummyjson.com/recipe-images/7.webp",
+    "kcal": 255,
+    "protein": 8,
+    "carbs": 37,
+    "fat": 8,
+    "fiber": 4,
+    "description": "Toasted sourdough with tomato, garlic and basil.",
+    "ingredients": [
+      "2 small sourdough slices",
+      "1 tomato",
+      "1 garlic clove",
+      "1 tsp olive oil",
+      "4 basil leaves"
+    ],
+    "steps": [
+      "Toast bread until crisp and rub with garlic.",
+      "Dice tomatoes and toss with oil and torn basil.",
+      "Spoon over toast and serve immediately."
+    ]
+  },
+  {
+    "id": "caprese",
+    "name": "Caprese salad",
+    "meal": "Lunch",
+    "time": "10 min",
+    "tag": "Vegetarian",
+    "img": "https://cdn.dummyjson.com/recipe-images/9.webp",
+    "kcal": 330,
+    "protein": 19,
+    "carbs": 12,
+    "fat": 22,
+    "fiber": 3,
+    "description": "Fresh mozzarella and ripe tomatoes with a balsamic finish.",
+    "ingredients": [
+      "75 g mozzarella",
+      "2 tomatoes",
+      "6 basil leaves",
+      "1 tsp olive oil",
+      "1 tsp balsamic vinegar"
+    ],
+    "steps": [
+      "Slice the tomatoes and mozzarella.",
+      "Layer them on a plate with basil.",
+      "Dress with olive oil and balsamic."
+    ]
+  },
+  {
+    "id": "shrimp",
+    "name": "Lemon shrimp linguine",
+    "meal": "Dinner",
+    "time": "25 min",
+    "tag": "High protein",
+    "img": "https://cdn.dummyjson.com/recipe-images/10.webp",
+    "kcal": 530,
+    "protein": 33,
+    "carbs": 64,
+    "fat": 15,
+    "fiber": 4,
+    "description": "Garlic shrimp tossed with linguine, parsley and lemon.",
+    "ingredients": [
+      "75 g dry linguine",
+      "130 g peeled shrimp",
+      "1 tsp butter",
+      "1 tsp olive oil",
+      "2 garlic cloves",
+      "½ lemon",
+      "1 tbsp parsley"
+    ],
+    "steps": [
+      "Cook linguine and reserve a little pasta water.",
+      "Heat butter and oil, sauté garlic, then cook shrimp until opaque.",
+      "Toss with pasta, lemon, parsley and reserved water."
+    ]
+  },
+  {
+    "id": "pizza",
+    "name": "Margherita pizza",
+    "meal": "Dinner",
+    "time": "30 min",
+    "tag": "Vegetarian",
+    "img": "https://cdn.dummyjson.com/recipe-images/1.webp",
+    "kcal": 560,
+    "protein": 23,
+    "carbs": 70,
+    "fat": 20,
+    "fiber": 5,
+    "description": "A crisp pizza with tomato, mozzarella and basil.",
+    "ingredients": [
+      "1 small pizza base",
+      "3 tbsp tomato sauce",
+      "60 g mozzarella",
+      "1 tsp olive oil",
+      "4 basil leaves"
+    ],
+    "steps": [
+      "Heat oven to 230°C with a baking sheet inside.",
+      "Top the base with sauce, torn mozzarella and oil.",
+      "Bake on the hot sheet for 10–14 minutes until crisp. Top with basil."
+    ]
+  }
+]
